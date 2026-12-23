@@ -12,9 +12,10 @@ Then open <http://localhost:8000>.
 
 ## Structure
 
-- `index.html` — Profile, About, Research Interests, Publications, Employment & Education, Contact
-- `research.html` — Dedicated Research & Publications page
-- `assets/css/style.css` — Light/dark theme & responsive typography
-- `assets/js/main.js` — Theme toggle, Abstract/BibTeX drawers, clipboard copy
-- `assets/img/profile.jpg` — Profile portrait
-- `.nojekyll` — Serves static files directly on GitHub Pages without Jekyll build overhead
+- `index.html` — Home (`/`)
+- `research/index.html` — Research & Publications (`/research`)
+- `talks/index.html` — Talks & Conferences (`/talks`)
+- `cv/index.html` — CV & PDF Preview/Download (`/cv`)
+- `cv-src/` — LaTeX + BibTeX CV source (`make` rebuilds `assets/cv/Eunsung_Lim_CV.pdf`)
+- `assets/` — Stylesheet, JS, profile photo, favicon, compiled CV PDF
+- `.nojekyll` — Serves static files directly on GitHub Pages
