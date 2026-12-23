@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+% Accent color matching homepage (#1E3A5F)
+\definecolor{accent}{HTML}{1E3A5F}
+\definecolor{muted}{HTML}{525A66}
+\definecolor{rulegray}{HTML}{D6D3C9}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent,
+  citecolor=accent,
+  pdftitle={Eunsung Lim - Curriculum Vitae},
+  pdfauthor={Eunsung Lim}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section heading style
+\titleformat{\section}
+  {\large\bfseries\color{accent}}
+  {}
+  {0pt}
+  {}
+  [\vspace{-6pt}\color{rulegray}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+
+% Suppress default bibliography heading
+\renewcommand{\refname}{}
+
+% Helper for two-column CV entry (top-aligned)
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\newcommand{\cventry}[4]{%
+  \noindent
+  \begin{tabularx}{\textwidth}{@{}p{3.6cm}@{\hspace{0.4cm}}X@{}}
+    {\small\color{muted}#1} & \textbf{#2}, #3%
+    \ifstrempty{#4}{}{\newline{\small\color{muted}#4}}%
+  \end{tabularx}\vspace{6pt}
+}
+
+\begin{document}
+
+% Header
+\begin{center}
+  {\Huge\bfseries Eunsung Lim}\\[6pt]
+  {\normalsize Postdoctoral Researcher}\\[2pt]
+  {\normalsize Institute of Industrial and Applied Mathematics (IIAM), Chungbuk National University}\\[6pt]
+  {\small\color{muted}
+    \href{mailto:eunsung@chungbuk.ac.kr}{eunsung@chungbuk.ac.kr} \;\textbullet\;
+    \href{mailto:eunsung@yonsei.ac.kr}{eunsung@yonsei.ac.kr} \;\textbullet\;
+    \href{https://eunsung-lim.github.io}{eunsung-lim.github.io}\\[2pt]
+    \href{https://scholar.google.com/citations?user=XqzyK64AAAAJ&hl=ko}{Google Scholar} \;\textbullet\;
+    \href{https://github.com/eunsung-lim}{GitHub} \;\textbullet\;
+    \href{https://www.linkedin.com/in/eunsung-lim-241157193/}{LinkedIn}
+  }
+\end{center}
+\vspace{2pt}
+
+% Research Interests
+\section*{Research Interests}
+Algebraic Combinatorics, Cluster Algebra, and Number Theory.
+
+% Employment
+\section*{Employment}
+\cventry{Aug 2026 -- Present}
+  {Postdoctoral Researcher}
+  {Institute of Industrial and Applied Mathematics (IIAM), Chungbuk National University}
+  {Mentor: \href{https://meesue.github.io/}{Prof. Meesue Yoo}}
+
+% Education
+\section*{Education}
+\cventry{Mar 2015 -- Aug 2026}
+  {Ph.D. in Mathematics}
+  {Yonsei University}
+  {Advisor: \href{https://sites.google.com/yonsei.ac.kr/jikim}{Prof. Joonil Kim} \;\textbar\; Sep 2018 -- Aug 2023: Military service and medical leave of absence}
+\cventry{Mar 2011 -- Feb 2015}
+  {B.S. in Mathematics}
+  {Yonsei University}
+  {}
+
+% Publications (via BibTeX)
+\section*{Publications}
+\vspace{-18pt}
+\nocite{kang2026unimodality,hahn2018partition,huh2016refinements}
+\bibliographystyle{unsrt}
+\bibliography{publications}
+
+% Talks & Presentations (uncomment and populate when ready)
+% \section*{Talks \& Presentations}
+% \cventry{Month Year}{Talk Title}{Venue / Conference}{Location}
+
+\vfill
+\begin{flushright}
+  {\footnotesize\color{muted}Last updated: December 2026}
+\end{flushright}
+
+\end{document}
