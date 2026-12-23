@@ -1,121 +1,256 @@
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[margin=0.68in]{geometry}
+\usepackage[top=0.68in, bottom=0.72in, left=0.72in, right=0.72in, footskip=0.32in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{mathpazo}
+\usepackage{newpxtext,newpxmath}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage{tabularx}
-\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{fontawesome5}
+\usepackage{etoolbox}
+\usepackage{csquotes}
 
-% Accent color matching homepage (#1E3A5F)
+% Color palette synchronized with eunsung-lim.github.io
 \definecolor{accent}{HTML}{1E3A5F}
+\definecolor{ink}{HTML}{181A1F}
 \definecolor{muted}{HTML}{525A66}
-\definecolor{rulegray}{HTML}{D6D3C9}
+\definecolor{rulegray}{HTML}{CFD6DF}
 
-\hypersetup{
+\usepackage[
   colorlinks=true,
   urlcolor=accent,
   linkcolor=accent,
   citecolor=accent,
   pdftitle={Eunsung Lim - Curriculum Vitae},
   pdfauthor={Eunsung Lim}
-}
+]{hyperref}
 
-\pagestyle{empty}
+% BibLaTeX + BibTeX backend with automatic bolding of "Eunsung Lim"
+\usepackage[
+  backend=bibtex,
+  style=numeric,
+  sorting=none,
+  maxnames=99,
+  giveninits=false,
+  doi=true,
+  eprint=true,
+  url=false,
+  isbn=false
+]{biblatex}
+\addbibresource{publications.bib}
+
+\renewcommand*{\mkbibnamegiven}[1]{%
+  \ifboolexpr{ test {\ifdefstring{\namepartfamily}{Lim}} and test {\ifdefstring{\namepartgiven}{Eunsung}} }%
+    {\textbf{#1}}{#1}}
+\renewcommand*{\mkbibnamefamily}[1]{%
+  \ifboolexpr{ test {\ifdefstring{\namepartfamily}{Lim}} and test {\ifdefstring{\namepartgiven}{Eunsung}} }%
+    {\textbf{#1}}{#1}}
+
+\DeclareFieldFormat[article]{title}{\enquote{#1}}
+\DeclareFieldFormat{doi}{\small\textsc{doi}:~\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareFieldFormat{eprint:arxiv}{\small arXiv:\href{https://arxiv.org/#1}{\nolinkurl{#1}}\iffieldundef{eprintclass}{}{\space[\thefield{eprintclass}]}}
+\renewbibmacro{in:}{}
+\setlength{\bibitemsep}{0.6em}
+\setlength{\biblabelsep}{0.7em}
+
+% Global text styling
+\color{ink}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.15}
 
-% Section heading style
+% Footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{muted}Eunsung Lim \;\textemdash\; Curriculum Vitae}
+\fancyfoot[C]{\footnotesize\color{muted}Page \thepage\ of \pageref{LastPage}}
+\fancyfoot[R]{\footnotesize\color{muted}Updated December 2026}
+
+% Section heading: left accent bar + small caps + horizontal rule
 \titleformat{\section}
-  {\large\bfseries\color{accent}}
+  {\normalsize\bfseries\scshape\color{accent}\lsstyle}
   {}
   {0pt}
-  {}
-  [\vspace{-6pt}\color{rulegray}\rule{\textwidth}{0.6pt}]
-\titlespacing*{\section}{0pt}{11pt}{5pt}
-
-% Suppress default bibliography heading
-\renewcommand{\refname}{}
-
-% Helper for two-column CV entry (top-aligned)
-\renewcommand{\tabularxcolumn}[1]{p{#1}}
-\newcommand{\cventry}[4]{%
-  \noindent
-  \begin{tabularx}{\textwidth}{@{}p{3.6cm}@{\hspace{0.4cm}}X@{}}
-    {\small\color{muted}#1} & \textbf{#2}, #3%
-    \ifstrempty{#4}{}{\newline{\small\color{muted}#4}}%
-  \end{tabularx}\vspace{4pt}
+  {\cvsecformat}
+\newcommand{\cvsecformat}[1]{%
+  \noindent{\color{accent}\rule[-2pt]{2.6pt}{11pt}}\hspace{7pt}#1\hspace{8pt}{\color{rulegray}\leaders\hrule height 0.6pt\hfill\kern0pt}%
 }
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+
+% Perfectly top-aligned two-column entry helpers
+\newlength{\datecol}
+\setlength{\datecol}{3.1cm}
+\newlength{\colgap}
+\setlength{\colgap}{0.4cm}
+\newlength{\maincol}
+\setlength{\maincol}{\dimexpr\textwidth-\datecol-\colgap\relax}
+
+\newcommand{\cventry}[5]{%
+  \par\noindent
+  \begin{minipage}[t]{\datecol}\raggedright{\small\color{muted}#1}\end{minipage}%
+  \hspace{\colgap}%
+  \begin{minipage}[t]{\maincol}%
+    \textbf{#2}\ifstrempty{#3}{}{ \hfill {\small\color{muted}#3}}%
+    \ifstrempty{#4}{}{\par\vspace{1pt}#4}%
+    \ifstrempty{#5}{}{\par\vspace{1.5pt}{\small\color{muted}#5}}%
+  \end{minipage}\par\vspace{6.5pt}%
+}
+
+\newcommand{\awardentry}[3]{%
+  \par\noindent
+  \begin{minipage}[t]{\datecol}\raggedright{\small\color{muted}#1}\end{minipage}%
+  \hspace{\colgap}%
+  \begin{minipage}[t]{\maincol}%
+    \textbf{#2}\ifstrempty{#3}{}{, {\color{muted}#3}}%
+  \end{minipage}\par\vspace{4.5pt}%
+}
+
+\newcommand{\skillrow}[2]{%
+  \par\noindent
+  \begin{minipage}[t]{\datecol}\raggedright{\small\color{muted}#1}\end{minipage}%
+  \hspace{\colgap}%
+  \begin{minipage}[t]{\maincol}#2\end{minipage}\par\vspace{4pt}%
+}
+
+\newlist{cvbullets}{itemize}{1}
+\setlist[cvbullets]{label={\color{accent}\tiny\faIcon{square}}, leftmargin=1.35em, itemsep=3pt, topsep=2pt, parsep=0pt, partopsep=0pt}
 
 \begin{document}
 
-% Header
-\begin{center}
-  {\Huge\bfseries Eunsung Lim}\\[6pt]
-  {\normalsize Postdoctoral Researcher}\\[2pt]
-  {\normalsize Institute of Industrial and Applied Mathematics (IIAM), Chungbuk National University}\\[6pt]
-  {\small\color{muted}
-    \href{mailto:eunsung@chungbuk.ac.kr}{eunsung@chungbuk.ac.kr} \;\textbullet\;
-    \href{mailto:eunsung@yonsei.ac.kr}{eunsung@yonsei.ac.kr} \;\textbullet\;
-    \href{https://eunsung-lim.github.io}{eunsung-lim.github.io}\\[2pt]
-    \href{https://scholar.google.com/citations?user=XqzyK64AAAAJ&hl=ko}{Google Scholar} \;\textbullet\;
-    \href{https://github.com/eunsung-lim}{GitHub} \;\textbullet\;
-    \href{https://www.linkedin.com/in/eunsung-lim-241157193/}{LinkedIn}
+% Top accent bar
+\noindent{\color{accent}\rule{\textwidth}{2.4pt}}\vspace{11pt}
+
+% Two-column editorial header (independent minipages for crisp vertical rhythm)
+\noindent
+\begin{minipage}[t]{0.60\textwidth}
+  {\fontsize{23}{25}\selectfont\bfseries\color{accent} Eunsung Lim}\par\vspace{4pt}
+  {\normalsize\bfseries Postdoctoral Researcher}\par\vspace{2pt}
+  {\small\color{muted}Institute of Industrial and Applied Mathematics (IIAM)\\
+  Chungbuk National University, Cheongju, Republic of Korea}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.38\textwidth}
+  \raggedleft
+  {\small\color{muted}%
+    \faIcon[regular]{envelope}\;\href{mailto:eunsung@chungbuk.ac.kr}{eunsung@chungbuk.ac.kr}\\[2.5pt]
+    \faIcon[regular]{envelope}\;\href{mailto:eunsung@yonsei.ac.kr}{eunsung@yonsei.ac.kr}\\[2.5pt]
+    \faIcon{globe}\;\href{https://eunsung-lim.github.io}{eunsung-lim.github.io}\\[2.5pt]
+    \faIcon{graduation-cap}\;\href{https://scholar.google.com/citations?user=XqzyK64AAAAJ&hl=ko}{Scholar} \;\textbar\;
+    \faIcon{github}\;\href{https://github.com/eunsung-lim}{GitHub} \;\textbar\;
+    \faIcon{linkedin}\;\href{https://www.linkedin.com/in/eunsung-lim-241157193/}{LinkedIn}%
   }
-\end{center}
-\vspace{2pt}
+\end{minipage}
+\par\vspace{9pt}
+\noindent{\color{rulegray}\rule{\textwidth}{0.6pt}}\vspace{4pt}
 
-% Research Interests
+% ==========================================================================
 \section*{Research Interests}
-Algebraic Combinatorics, Cluster Algebra, and Number Theory.
+\begin{cvbullets}
+  \item \textbf{Pure Mathematics:} Algebraic Combinatorics, Cluster Algebras, Number Theory.
+  \item \textbf{Interdisciplinary:} AI for Mathematics, Formal Verification in Lean~4.
+\end{cvbullets}
 
-% Employment
-\section*{Employment}
+% ==========================================================================
+\section*{Academic Employment}
 \cventry{Aug 2026 -- Present}
   {Postdoctoral Researcher}
+  {Cheongju, Korea}
   {Institute of Industrial and Applied Mathematics (IIAM), Chungbuk National University}
   {Mentor: \href{https://meesue.github.io/}{Prof. Meesue Yoo}}
 
-% Education
+% ==========================================================================
 \section*{Education}
 \cventry{Mar 2015 -- Aug 2026}
   {Ph.D. in Mathematics}
-  {Yonsei University}
-  {Advisor: \href{https://sites.google.com/yonsei.ac.kr/jikim}{Prof. Joonil Kim} \;\textbar\; Sep 2018 -- Aug 2023: Military service and medical leave of absence}
+  {Seoul, Korea}
+  {Yonsei University (Integrated Ph.D.\ Program)}
+  {Advisor: \href{https://sites.google.com/yonsei.ac.kr/jikim}{Prof. Joonil Kim}\\
+   Leave of absence (alternative military service \& medical leave): Sep 2018 -- Aug 2023}
 \cventry{Mar 2011 -- Feb 2015}
   {B.S. in Mathematics}
+  {Seoul, Korea}
   {Yonsei University}
   {}
 
-% Publications (via BibTeX)
+% ==========================================================================
 \section*{Publications}
-\vspace{-18pt}
 \nocite{kang2026unimodality,hahn2018partition,huh2016refinements}
-\bibliographystyle{unsrt}
-\bibliography{publications}
+\printbibliography[heading=none, keyword=published]
 
-% Talks & Presentations
+% ==========================================================================
+\newpage
 \section*{Talks \& Presentations}
+
+{\small\bfseries\color{accent}Invited \& Research Talks}\par\vspace{5pt}
+
 \cventry{May 2026}
-  {The 37th KIAS Combinatorics Workshop \textnormal{(Invited Talk)}}
-  {Uni Hotel, Jeju, Korea}
+  {The 37th KIAS Combinatorics Workshop {\normalfont\color{muted}(Invited Talk)}}
+  {Jeju, Korea}
   {\textit{Almost interlacing rank polynomials of tagged arcs and $q$-deformed Pythagorean triples}}
+  {Uni Hotel, Jeju (May 28--30, 2026)}
 \cventry{May 2026}
   {3rd KIAS Graduate Student Meeting in Pure Mathematics}
-  {KIAS, Seoul, Korea}
-  {}
+  {Seoul, Korea}
+  {Korea Institute for Advanced Study (KIAS)}
+  {May 7, 2026}
 \cventry{Oct 2025}
-  {2025 KMS Annual Meeting \textnormal{(Discrete Mathematics Session)}}
-  {ST Center, Seoul, Korea}
+  {2025 KMS Annual Meeting {\normalfont\color{muted}(Discrete Mathematics Session)}}
+  {Seoul, Korea}
   {\textit{Unimodality and cluster algebras from surfaces}}
+  {Korea Science and Technology Center (ST Center), Oct 24, 2025}
+\cventry{Sep 2025}
+  {Graduate Student Research Poster Session}
+  {Seoul, Korea}
+  {\textit{Unimodality and cluster algebras from surfaces}}
+  {Yonsei University}
 
-\vfill
-\begin{flushright}
-  {\footnotesize\color{muted}Last updated: December 2026}
-\end{flushright}
+\vspace{2pt}
+{\small\bfseries\color{accent}Public Lectures}\par\vspace{5pt}
+
+\cventry{Mar 2026}
+  {2026 GSA Science Academy}
+  {Gwangju, Korea}
+  {Gwangju Science Academy}
+  {}
+
+% ==========================================================================
+\section*{Grants \& Awards}
+\awardentry{2023, 2025}{BK21 Program}{National Research Foundation of Korea (NRF)}
+\awardentry{2016, 2017, 2025}{BK21 Plus Scholarship}{National Research Foundation of Korea (NRF)}
+\awardentry{2014}{Silver Medal, Undergraduate Mathematical Competition}{Korean Mathematical Society (KMS)}
+
+% ==========================================================================
+\section*{Teaching Experience}
+\cventry{2015 -- 2018}
+  {Teaching Assistant}
+  {Seoul, Korea}
+  {Department of Mathematics, Yonsei University}
+  {\textbf{Undergraduate:} Calculus; Linear Algebra and Its Applications; Analysis I, II; Fourier Analysis and Its Applications; Partial Differential Equations.\\
+   \textbf{Graduate:} Analysis I, II.}
+
+% ==========================================================================
+\section*{Industry Experience}
+\cventry{May 2022 -- Jun 2023}
+  {Data Scientist}
+  {Seoul, Korea}
+  {Finda}
+  {Data analysis, visualization, and marketing optimization.}
+\cventry{Jan 2020 -- May 2022}
+  {Senior Research Engineer}
+  {Seoul, Korea}
+  {Patentpia}
+  {Patent data ETL and predictive modeling (alternative military service).}
+
+% ==========================================================================
+\section*{Languages \& Technical Skills}
+\skillrow{Languages}{Korean (native), English (intermediate)}
+\skillrow{Computing}{\LaTeX, Python, SageMath, Lean~4, C/C++, Scala}
 
 \end{document}

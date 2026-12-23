@@ -11,4 +11,4 @@ $(PDF_OUT): cv.tex publications.bib
 	cp cv.pdf $(PDF_OUT)
 
 clean:
-	rm -f *.aux *.bbl *.blg *.log *.out *.pdf
+	rm -f *.aux *.bbl *.bcf *.blg *.log *.out *.run.xml *.pdf
