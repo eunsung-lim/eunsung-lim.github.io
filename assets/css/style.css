@@ -512,6 +512,10 @@ main {
   color: var(--text-muted);
 }
 
+.pub-venue-last {
+  margin-bottom: 0;
+}
+
 .pub-venue em {
   color: var(--text-secondary);
   font-style: italic;
@@ -815,100 +819,11 @@ main {
   background: var(--surface-subtle);
 }
 
-/* Events (compact row list) */
-.event-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.event-row {
-  display: grid;
-  grid-template-columns: 102px 1fr auto;
-  gap: 14px;
-  align-items: start;
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  transition: border-color 0.15s ease;
-}
-
-.event-row:hover {
-  border-color: var(--border-strong);
-}
-
-.event-date {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-  padding-top: 2px;
-  white-space: nowrap;
-}
-
-.event-body {
-  min-width: 0;
-}
-
-.event-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 8px;
-  margin: 0 0 2px;
-}
-
-.event-title {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--text);
-}
-
-.event-tag {
-  font-size: 0.69rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.event-meta {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
-
-.event-meta em {
-  color: var(--text-secondary);
-}
-
-.event-talk-title {
-  margin: 2px 0 0;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.event-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-top: 1px;
-}
-
+/* Empty State */
 .empty-state {
-  padding: 18px 20px;
+  padding: 20px 22px;
   border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--text-muted);
   font-size: 0.88rem;
@@ -916,18 +831,6 @@ main {
 
 .empty-state p {
   margin: 0;
-}
-
-@media (max-width: 680px) {
-  .event-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 11px 13px;
-  }
-
-  .event-links {
-    padding-top: 2px;
-  }
 }
 
 /* Footer */
