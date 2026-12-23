@@ -103,5 +103,18 @@
         }
       });
     });
+
+    // Track CV PDF download clicks in GoatCounter
+    document.querySelectorAll('a[href$="Eunsung_Lim_CV.pdf"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({
+            path: '/event/cv-pdf-download',
+            title: 'CV PDF Download',
+            event: true
+          });
+        }
+      });
+    });
   });
 })();
